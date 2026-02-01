@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MNA Club • Cours de sport 100% femmes • Ivry-sur-Seine • Dimanches 15h-17h" />
+  <title>MNA Club • Sport entre femmes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vert: #8FB38F;
+      --rose: #FF69B4;
+      --gris-clair: #F8F9FA;
+      --noir-doux: #333;
+      --blanc: #FFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      color: var(--noir-doux);
+      background-color: var(--blanc);
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--vert);
+      color: white;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background-color: var(--vert);
+      color: white;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      position: relative;
+    }
+
+    .hero h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+
+    .cta-principal {
+      display: inline-block;
+      background-color: var(--rose);
+      color: white;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    }
+
+    .cta-principal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+    }
+
+    .qr-container {
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    .qr-container p {
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+      opacity: 0.9;
+    }
+
+    /* Offres */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.1rem;
+      margin-bottom: 3rem;
+      color: var(--noir-doux);
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: var(--rose);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    .offres-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.2rem;
+    }
+
+    .carte-offre {
+      background: white;
+      border-radius: 24px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .carte-offre:hover {
+      transform: translateY(-8px);
+    }
+
+    .carte-offre.populaire {
+      border: 3px solid var(--rose);
+      transform: scale(1.03);
+    }
+
+    .badge-populaire {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--rose);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .carte-offre h3 {
+      font-size: 1.6rem;
+      margin: 1rem 0 0.5rem;
+      color: var(--noir-doux);
+    }
+
+    .prix {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--rose);
+      margin: 0.8rem 0;
+      line-height: 1;
+    }
+
+    .prix span {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #777;
+    }
+
+    .avantages {
+      list-style: none;
+      margin: 1.6rem 0;
+      text-align: left;
+      padding: 0 1rem;
+    }
+
+    .avantages li {
+      padding: 0.6rem 0;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .avantages li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--vert);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .cta-offre {
+      display: inline-block;
+      background: var(--vert);
+      color: white;
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-top: 1rem;
+      transition: opacity 0.2s;
+    }
+
+    .cta-offre:hover {
+      opacity: 0.92;
+    }
+
+    /* Témoignages */
+    .temoignages {
+      background-color: var(--gris-clair);
+      text-align: center;
+    }
+
+    .temoignages-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .temoignage {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .temoignage p {
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .temoignage p:before {
+      content: '"';
+      position: absolute;
+      left: -15px;
+      top: -25px;
+      font-size: 4.5rem;
+      color: var(--vert);
+      opacity: 0.15;
+      font-family: serif;
+    }
+
+    .temoignage cite {
+      display: block;
+      margin-top: 1.2rem;
+      font-weight: 600;
+      color: var(--rose);
+      font-style: normal;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 3rem;
+    }
+
+    .reseaux {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.8rem 0;
+    }
+
+    .reseaux a {
+      color: white;
+      font-size: 1.6rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .reseaux a:hover {
+      color: var(--rose);
+    }
+
+    .footer-links {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--rose);
+    }
+
+    .copyright {
+      margin-top: 2rem;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    /* Formulaire réservation (modal) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+      transition: color 0.2s;
+    }
+
+    .close-modal:hover {
+      color: var(--rose);
+    }
+
+    .modal h3 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
+      color: var(--noir-doux);
+    }
+
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      color: var(--noir-doux);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--rose);
+    }
+
+    .regles {
+      background: #f0f7f0;
+      border-left: 4px solid var(--vert);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--rose);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: #e55aa0;
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* Confirmation */
+    .confirmation {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .checkmark {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #e8f5e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.8rem;
+      color: var(--vert);
+      font-size: 2.8rem;
+      font-weight: bold;
+    }
+
+    .confirmation h3 {
+      font-size: 2rem;
+      color: var(--noir-doux);
+      margin-bottom: 1.2rem;
+    }
+
+    .confirmation p {
+      margin: 0.8rem 0;
+      font-size: 1.1rem;
+    }
+
+    .btn-home {
+      display: inline-block;
+      margin-top: 1.8rem;
+      background: var(--vert);
+      color: white;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+      }
+
+      .prix {
+        font-size: 2.4rem;
+      }
+
+      .carte-offre.populaire {
+        transform: scale(1);
+      }
+
+      .carte-offre {
+        width: 100%;
+      }
+
+      .modal-content {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 3rem 1.2rem 2.5rem;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      .section {
+        padding: 2.8rem 1.2rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .cta-principal {
+        padding: 14px 32px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>MNA Club</h1>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Tu veux faire du sport…<br>mais entre femmes ?</h2>
+    <p>Cours collectifs musculaires & cardio<br>Dimanche 15h–16h ou 16h–17h • Ivry-sur-Seine</p>
+    <a href="#offres" class="cta-principal">Réserver maintenant</a>
+    
+    <div class="qr-container">
+      <div style="background:#fff; display:inline-block; padding:12px; border-radius:16px; margin-top:20px;">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#fff"/>
+          <path d="M20 20h10v10h-10zM35 20h10v10h-10zM50 20h10v10h-10zM65 20h10v10h-10zM20 35h10v10h-10zM50 35h10v10h-10zM65 35h10v10h-10zM80 35h10v10h-10zM20 50h10v10h-10zM35 50h10v10h-10zM65 50h10v10h-10zM80 50h10v10h-10zM20 65h10v10h-10zM35 65h10v10h-10zM50 65h10v10h-10zM80 65h10v10h-10zM35 80h10v10h-10zM50 80h10v10h-10zM65 80h10v10h-10z" fill="#000"/>
+        </svg>
+      </div>
+      <p>📱 Scan pour réserver en 1 clic</p>
+    </div>
+  </section>
+
+  <!-- Offres -->
+  <section class="section" id="offres">
+    <h2 class="section-title">Choisis ton format</h2>
+    <div class="offres-grid">
+      <div class="carte-offre">
+        <h3>✨ Découverte</h3>
+        <div class="prix">5€</div>
+        <ul class="avantages">
+          <li>1 séance d'1h collective</li>
+          <li>Sans engagement</li>
+          <li>Idéal pour tester</li>
+        </ul>
+        <a href="#" class="cta-offre" onclick="openModal('decouverte'); return false;">Je teste</a>
+      </div>
+
+      <div class="carte-offre populaire">
+        <span class="badge-populaire">Le plus choisi</span>
+        <h3>💎 Abonnement</h3>
+        <div class="prix">35€<span>/mois</span></div>
+        <ul class="avantages">
+          <li>4 séances/mois</li>
+          <li>Groupe privé WhatsApp</li>
+          <li>Conseils & surprises</li>
+        </ul>
+        <a href="#" class="cta-offre" onclick="openModal('abonnement'); return false;">Je m'abonne</a>
+      </div>
+
+      <div class="carte-offre">
+        <h3>🌸 À l'unité</h3>
+        <div class="prix">10€</div>
+        <ul class="avantages">
+          <li>1 séance d'1h</li>
+          <li>Sans engagement</li>
+          <li>Quand tu veux</li>
+        </ul>
+        <a href="#" class="cta-offre" onclick="openModal('unite'); return false;">Je réserve</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="section temoignages">
+    <h2 class="section-title">Ce que disent nos membres</h2>
+    <div class="temoignages-grid">
+      <div class="temoignage">
+        <p>Enfin un espace où je me sens en sécurité. J’ai retrouvé le plaisir de bouger sans jugement.</p>
+        <cite>— Léa, 28 ans</cite>
+      </div>
+      <div class="temoignage">
+        <p>J’ai testé la séance découverte et j’ai tout de suite adhéré. L’ambiance est douce, bienveillante et motivante.</p>
+        <cite>— Sarah, 34 ans</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>📍 Salle partenaire • Ivry-sur-Seine (94)</p>
+    
+    <div class="reseaux">
+      <a href="https://instagram.com/mnaa.club" target="_blank" aria-label="Instagram">📱</a>
+      <a href="https://tiktok.com/@oukhtymuscleup" target="_blank" aria-label="TikTok">🎵</a>
+    </div>
+    
+    <p>📧 contact@mnaclub.fr</p>
+    
+    <div class="footer-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">RGPD</a>
+      <a href="#">Conditions d'annulation</a>
+    </div>
+    
+    <p class="copyright">© 2026 MNA Club • Un espace 100% femmes</p>
+  </footer>
+
+  <!-- Modal réservation -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <h3>Réserver ton créneau</h3>
+      
+      <form id="reservation-form" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="selected-offre" name="offre">
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="ton@email.fr">
+        </div>
+        
+        <div class="form-group">
+          <label for="date">Date</label>
+          <select id="date" name="date" required>
+            <option value="">Sélectionne un dimanche</option>
+            <option value="2026-02-08">Dimanche 8 février 2026</option>
+            <option value="2026-02-15">Dimanche 15 février 2026</option>
+            <option value="2026-02-22">Dimanche 22 février 2026</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="horaire">Horaire</label>
+          <select id="horaire" name="horaire" required>
+            <option value="">15h–16h ou 16h–17h</option>
+            <option value="15h-16h">15h00 – 16h00</option>
+            <option value="16h-17h">16h00 – 17h00</option>
+          </select>
+        </div>
+        
+        <div class="regles">
+          ✅ Annulation gratuite jusqu’à 24h avant le cours<br>
+          ✅ Places limitées à 20 personnes par créneau
+        </div>
+        
+        <button type="submit" class="btn-submit">Confirmer ma réservation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="modal" id="confirmation-modal">
+    <div class="modal-content" style="text-align:center; padding:2.5rem;">
+      <div class="checkmark">✓</div>
+      <h3>Ta réservation est confirmée ! 💪🌸</h3>
+      <p><strong>Dimanche 8 février 2026</strong></p>
+      <p>15h00 – 16h00</p>
+      <p>Offre : Découverte (5€)</p>
+      <p style="margin-top:1.5rem; color:#666;">📧 Un email de confirmation arrive dans quelques minutes.</p>
+      <p style="margin-top:0.5rem; font-size:0.95rem; color:#888;">Tu recevras un rappel 24h avant ton cours.</p>
+      <a href="#" class="btn-home" onclick="closeConfirmation(); return false;">Retour à l'accueil</a>
+    </div>
+  </div>
+
+  <script>
+    // Gestion modals
+    function openModal(offre) {
+      document.getElementById('selected-offre').value = offre;
+      document.getElementById('modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeConfirmation() {
+      document.getElementById('confirmation-modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Soumission formulaire
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('confirmation-modal').style.display = 'flex';
+      
+      // Simuler envoi vers Formspree/Netlify Forms
+      console.log('Réservation soumise:', Object.fromEntries(new FormData(e.target)));
+    }
+
+    // Fermer modal au clic extérieur
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'modal' || e.target.id === 'confirmation-modal') {
+        document.getElementById(e.target.id).style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    // Fermer avec touche Échap
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeConfirmation();
+        document.body.style.overflow = 'auto';
+      }
+    });
+  </script>
+</body>
+</html>
